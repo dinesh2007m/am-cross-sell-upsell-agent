@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "./styles/glass-tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--gp-bg-base);
+    color: var(--gp-text-primary);
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+}
+
+/* =========================================================
+   Living Gradient Mesh & Crisp Glass-Backing Orbs
+   ========================================================= */
+.gp-ambient-base {
+  background: var(--gp-bg-gradient);
+  transition: background 420ms ease;
+}
+
+.gp-mesh-orb {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+
+.gp-mesh-orb-blue {
+  width: 460px;
+  height: 460px;
+  top: -120px;
+  left: -90px;
+  background: var(--gp-orb-1);
+  opacity: 0.78;
+  filter: blur(18px);
+  animation: gp-float-a 22s ease-in-out infinite alternate;
+}
+
+.gp-mesh-orb-violet {
+  width: 420px;
+  height: 420px;
+  right: -95px;
+  top: 6%;
+  background: var(--gp-orb-2);
+  opacity: 0.74;
+  filter: blur(20px);
+  animation: gp-float-b 26s ease-in-out infinite alternate;
+}
+
+.gp-mesh-orb-cyan {
+  width: 340px;
+  height: 340px;
+  bottom: -110px;
+  left: 34%;
+  background: var(--gp-orb-3);
+  opacity: 0.7;
+  filter: blur(16px);
+  animation: gp-float-c 20s ease-in-out infinite alternate;
+}
+
+/* Soft ambient atmospheric halo (wider, softer depth layer behind orbs) */
+.gp-aurora-halo {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(95px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.dark .gp-aurora-halo {
+  opacity: 0.45;
+}
+
+/* Crisp 3D-shaded floating rings / translucent discs */
+.gp-glass-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.04));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 20px 44px -18px rgba(30, 58, 138, 0.18);
+  will-change: transform;
+}
+
+.dark .gp-glass-ring {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.01));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 24px 50px -18px rgba(0, 0, 0, 0.65);
+}
+
+/* Ultra-subtle grid texture */
+.gp-grid {
+  background-image:
+    linear-gradient(to right, var(--gp-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--gp-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 44%, #000 18%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 44%, #000 18%, transparent 88%);
+}
+
+/* Cursor-reactive spotlight */
+.gp-spotlight {
+  background: var(--gp-spotlight);
+  mix-blend-mode: normal;
+}
+
+.dark .gp-spotlight {
+  mix-blend-mode: screen;
+}
+
+/* 3D Perspective helper for floating opportunity storytelling glass cards */
+.gp-perspective {
+  perspective: 1200px;
+}
+
+/* =========================================================
+   Keyframes
+   ========================================================= */
+@keyframes gp-float-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(44px, 34px, 0) scale(1.07); }
+}
+
+@keyframes gp-float-b {
+  0% { transform: translate3d(0, 0, 0) scale(1.03); }
+  100% { transform: translate3d(-48px, 42px, 0) scale(0.95); }
+}
+
+@keyframes gp-float-c {
+  0% { transform: translate3d(0, 0, 0) scale(0.96); }
+  100% { transform: translate3d(-36px, -34px, 0) scale(1.08); }
+}
+
+@keyframes gp-bob-slow {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(0.5deg); }
+}
+
+@keyframes gp-bob-alt {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(2deg); }
+  50% { transform: translate3d(0, -8px, 0) rotate(0deg); }
+}
+
+@keyframes gp-fade-up {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes gp-alert-in {
+  from { opacity: 0; transform: translate3d(0, -5px, 0) scale(0.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.gp-animate-enter {
+  animation: gp-fade-up 520ms var(--gp-ease-out) both;
+}
+
+.gp-animate-bob-slow {
+  animation: gp-bob-slow 9s ease-in-out infinite;
+}
+
+.gp-animate-bob-alt {
+  animation: gp-bob-alt 11s ease-in-out infinite;
+}
+
+.animate-alert-in {
+  animation: gp-alert-in 240ms var(--gp-ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-mesh-orb-blue,
+  .gp-mesh-orb-violet,
+  .gp-mesh-orb-cyan,
+  .gp-aurora-halo,
+  .gp-animate-enter,
+  .gp-animate-bob-slow,
+  .gp-animate-bob-alt,
+  .animate-alert-in {
+    animation: none !important;
+  }
+
+  .gp-btn-primary,
+  .gp-btn-primary::after,
+  .gp-card-surface {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .gp-spotlight {
+    display: none !important;
+  }
+}
