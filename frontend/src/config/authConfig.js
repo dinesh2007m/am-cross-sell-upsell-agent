@@ -25,15 +25,17 @@ export const authConfig = {
   requestTimeoutMs: 12000,
 
   /**
-   * Proposed FastAPI authentication endpoints (pending backend confirmation).
-   * All endpoints are designed to work with HttpOnly, Secure, SameSite cookies.
+   * Confirmed FastAPI authentication endpoints (see documentation/auth-api-contract.md).
+   * All endpoints use HttpOnly, SameSite cookies managed by the backend.
    */
   endpoints: {
+    register: '/auth/register',
     googleAuth: '/auth/google',
     emailLogin: '/auth/login',
     currentUser: '/auth/me',
     logout: '/auth/logout',
     forgotPassword: '/auth/forgot-password',
+    resetPassword: '/auth/reset-password',
   },
 
   /**

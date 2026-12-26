@@ -35,10 +35,12 @@ apiClient.interceptors.response.use(
     const requestUrl = error?.config?.url || '';
     const status = error?.response?.status;
     const isAuthEntryEndpoint =
+      requestUrl.includes(authConfig.endpoints.register) ||
       requestUrl.includes(authConfig.endpoints.googleAuth) ||
       requestUrl.includes(authConfig.endpoints.emailLogin) ||
       requestUrl.includes(authConfig.endpoints.currentUser) ||
-      requestUrl.includes(authConfig.endpoints.forgotPassword);
+      requestUrl.includes(authConfig.endpoints.forgotPassword) ||
+      requestUrl.includes(authConfig.endpoints.resetPassword);
 
     if (status === 401 && !isAuthEntryEndpoint && onSessionExpiredHandler) {
       onSessionExpiredHandler();
@@ -68,12 +70,36 @@ export function normalizeAuthError(error, context = 'general') {
     );
   }
 
-  const { status } = error.response;
+  const { status, data } = error.response;
+  const serverDetail =
+    typeof data?.detail === 'string' && data.detail.length < 180 ? data.detail : '';
+
+  if (status === 400) {
+    return createAuthError(
+      AUTH_ERROR_CODES.VALIDATION_ERROR,
+      serverDetail || 'The request could not be processed. Please check your input and try again.',
+    );
+  }
+
+  if (status === 409) {
+    return createAuthError(
+      AUTH_ERROR_CODES.VALIDATION_ERROR,
+      serverDetail || 'An account with this email already exists.',
+    );
+  }
+
+  if (status === 422) {
+    return createAuthError(
+      AUTH_ERROR_CODES.VALIDATION_ERROR,
+      'Please check your input (use a valid email and a password of at least 8 characters).',
+    );
+  }
 
   if (status === 403) {
     return createAuthError(
       AUTH_ERROR_CODES.UNAUTHORIZED_ACCOUNT,
-      'Your account is not authorized to access GrowthPilot AI. Only approved Account Managers may sign in.',
+      serverDetail ||
+        'Your account is not authorized to access GrowthPilot AI. Only approved Account Managers may sign in.',
     );
   }
 
@@ -107,6 +133,13 @@ export function normalizeAuthError(error, context = 'general') {
     return createAuthError(
       AUTH_ERROR_CODES.BACKEND_UNAVAILABLE,
       'Too many sign-in attempts. Please wait a moment and try again.',
+    );
+  }
+
+  if (status === 503 || status === 502) {
+    return createAuthError(
+      AUTH_ERROR_CODES.BACKEND_UNAVAILABLE,
+      serverDetail || 'The authentication service is temporarily unavailable. Please try again shortly.',
     );
   }
 

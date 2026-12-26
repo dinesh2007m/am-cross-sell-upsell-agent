@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Multi-layered chromatic mesh + crisp luminous spheres + translucent floating
- * glass rings. Having defined high-saturation shapes BEHIND frosted glass
- * produces authentic optical blur & edge refraction (not flat blurred mush).
+ * Deep purple / dark-violet atmospheric halos with subtle floating translucent
+ * glass rings and gentle desktop pointer parallax.
  */
 export function GradientMesh({ parallax = true }) {
   const layerRef = useRef(null);
@@ -42,8 +41,8 @@ export function GradientMesh({ parallax = true }) {
     };
 
     const handleMove = (e) => {
-      targetX = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * -28;
-      targetY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * -22;
+      targetX = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * -24;
+      targetY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * -18;
       if (!rafId) {
         rafId = window.requestAnimationFrame(animate);
       }
@@ -58,29 +57,28 @@ export function GradientMesh({ parallax = true }) {
 
   return (
     <div ref={layerRef} className="pointer-events-none absolute inset-[-4%] will-change-transform">
-      {/* Wide atmospheric aurora halos for deep ambient mood */}
+      {/* Wide deep-purple / dark-violet atmospheric halos */}
       <div
-        className="gp-aurora-halo -top-24 left-[12%] h-[520px] w-[520px]"
-        style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.45), transparent 70%)' }}
+        className="gp-aurora-halo -top-24 left-[6%] h-[540px] w-[540px]"
+        style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.42), transparent 70%)' }}
       />
       <div
-        className="gp-aurora-halo top-[10%] right-[8%] h-[480px] w-[480px]"
-        style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.4), transparent 70%)' }}
+        className="gp-aurora-halo top-[14%] right-[4%] h-[520px] w-[520px]"
+        style={{ background: 'radial-gradient(circle, rgba(236,72,153,0.34), transparent 72%)' }}
       />
       <div
-        className="gp-aurora-halo bottom-[-120px] left-[38%] h-[440px] w-[440px]"
-        style={{ background: 'radial-gradient(circle, rgba(34,211,238,0.34), transparent 70%)' }}
+        className="gp-aurora-halo bottom-[-140px] left-[36%] h-[460px] w-[460px]"
+        style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.32), transparent 72%)' }}
       />
 
-      {/* Crisp luminous chromatic orbs positioned so glass surfaces refract them */}
-      <div className="gp-mesh-orb gp-mesh-orb-blue" />
-      <div className="gp-mesh-orb gp-mesh-orb-violet" />
-      <div className="gp-mesh-orb gp-mesh-orb-cyan" />
+      {/* Soft distant violet orbs */}
+      <div className="gp-mesh-orb gp-mesh-orb-blue opacity-45" />
+      <div className="gp-mesh-orb gp-mesh-orb-violet opacity-45" />
+      <div className="gp-mesh-orb gp-mesh-orb-cyan opacity-40" />
 
-      {/* Accent floating translucent glass rings for sculptural depth */}
-      <div className="gp-glass-ring gp-animate-bob-slow top-[14%] left-[44%] hidden h-28 w-28 lg:block" />
-      <div className="gp-glass-ring gp-animate-bob-alt right-[6%] bottom-[16%] hidden h-36 w-36 md:block" />
-      <div className="gp-glass-ring gp-animate-bob-slow bottom-[12%] left-[5%] hidden h-20 w-20 md:block" />
+      {/* Minimal sculptural glass ring accents */}
+      <div className="gp-glass-ring gp-animate-bob-alt right-[6%] bottom-[14%] hidden h-28 w-28 md:block" />
+      <div className="gp-glass-ring gp-animate-bob-slow bottom-[16%] left-[4%] hidden h-20 w-20 md:block" />
     </div>
   );
 }

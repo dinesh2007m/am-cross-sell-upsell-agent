@@ -3,30 +3,30 @@ import { AlertCircle, CheckCircle2, Info, TriangleAlert, X } from 'lucide-react'
 const VARIANT_STYLES = {
   error: {
     container:
-      'border-red-300/70 bg-red-500/[0.09] text-red-900 dark:border-red-400/30 dark:bg-red-500/[0.14] dark:text-red-100',
+      'border-rose-200/70 bg-rose-500/25 text-white',
     icon: AlertCircle,
-    iconColor: 'text-red-600 dark:text-red-300',
+    iconColor: 'text-rose-200',
     role: 'alert',
   },
   warning: {
     container:
-      'border-amber-300/75 bg-amber-500/[0.1] text-amber-900 dark:border-amber-400/30 dark:bg-amber-500/[0.14] dark:text-amber-100',
+      'border-amber-200/75 bg-amber-500/25 text-white',
     icon: TriangleAlert,
-    iconColor: 'text-amber-600 dark:text-amber-300',
+    iconColor: 'text-amber-200',
     role: 'alert',
   },
   success: {
     container:
-      'border-emerald-300/75 bg-emerald-500/[0.1] text-emerald-900 dark:border-emerald-400/30 dark:bg-emerald-500/[0.14] dark:text-emerald-100',
+      'border-emerald-200/75 bg-emerald-500/25 text-white',
     icon: CheckCircle2,
-    iconColor: 'text-emerald-600 dark:text-emerald-300',
+    iconColor: 'text-emerald-200',
     role: 'status',
   },
   info: {
     container:
-      'border-blue-300/75 bg-blue-500/[0.09] text-blue-950 dark:border-blue-400/30 dark:bg-blue-500/[0.14] dark:text-blue-100',
+      'border-white/40 bg-white/20 text-white',
     icon: Info,
-    iconColor: 'text-blue-600 dark:text-blue-300',
+    iconColor: 'text-white',
     role: 'status',
   },
 };

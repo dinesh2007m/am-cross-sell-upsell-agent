@@ -154,10 +154,48 @@ export async function logoutSession() {
 }
 
 /**
- * Submits a password reset request to the backend (pending backend confirmation).
- *
- * Proposed endpoint: POST /auth/forgot-password
- * Proposed body:     { "email": "..." }
+ * Registers a new user account via FastAPI (POST /auth/register).
+ * Backend hashes the password with scrypt and sets an HttpOnly session cookie.
+ */
+export async function registerWithEmail({ name, email, password }) {
+  const normalizedName = (name || '').trim();
+  const normalizedEmail = (email || '').trim().toLowerCase();
+
+  if (!normalizedName || normalizedName.length < 2) {
+    throw createAuthError(
+      AUTH_ERROR_CODES.VALIDATION_ERROR,
+      'Please enter your full name (at least 2 characters).',
+    );
+  }
+  if (!normalizedEmail || !password || password.length < 8) {
+    throw createAuthError(
+      AUTH_ERROR_CODES.VALIDATION_ERROR,
+      'Please provide a valid email address and a password of at least 8 characters.',
+    );
+  }
+
+  try {
+    const response = await apiClient.post(authConfig.endpoints.register, {
+      name: normalizedName,
+      email: normalizedEmail,
+      password,
+    });
+
+    const user = extractVerifiedUser(response.data);
+    if (!user) {
+      throw createAuthError(
+        AUTH_ERROR_CODES.UNKNOWN,
+        'Account creation could not be confirmed by the server. Please try again.',
+      );
+    }
+    return user;
+  } catch (error) {
+    throw normalizeAuthError(error, 'email');
+  }
+}
+
+/**
+ * Submits a password reset request to the backend (POST /auth/forgot-password).
  */
 export async function requestPasswordReset(email) {
   const normalizedEmail = (email || '').trim().toLowerCase();
@@ -170,10 +208,39 @@ export async function requestPasswordReset(email) {
   }
 
   try {
-    await apiClient.post(authConfig.endpoints.forgotPassword, {
+    const response = await apiClient.post(authConfig.endpoints.forgotPassword, {
       email: normalizedEmail,
     });
-    return true;
+    return response.data;
+  } catch (error) {
+    throw normalizeAuthError(error, 'general');
+  }
+}
+
+/**
+ * Completes a password reset using the single-use token emailed via Resend.
+ * Endpoint: POST /auth/reset-password
+ */
+export async function confirmPasswordReset({ token, newPassword }) {
+  if (!token || typeof token !== 'string') {
+    throw createAuthError(
+      AUTH_ERROR_CODES.VALIDATION_ERROR,
+      'The password reset link is missing a valid token.',
+    );
+  }
+  if (!newPassword || newPassword.length < 8) {
+    throw createAuthError(
+      AUTH_ERROR_CODES.VALIDATION_ERROR,
+      'Your new password must be at least 8 characters long.',
+    );
+  }
+
+  try {
+    const response = await apiClient.post(authConfig.endpoints.resetPassword, {
+      token,
+      new_password: newPassword,
+    });
+    return response.data;
   } catch (error) {
     throw normalizeAuthError(error, 'general');
   }

@@ -5,4 +5,5 @@ export { GlassCard } from './GlassCard';
 export { GlassInput } from './GlassInput';
 export { GlassPanel } from './GlassPanel';
 export { GradientMesh } from './GradientMesh';
+export { LiquidSculpture } from './LiquidSculpture';
 export { SpotlightEffect } from './SpotlightEffect';

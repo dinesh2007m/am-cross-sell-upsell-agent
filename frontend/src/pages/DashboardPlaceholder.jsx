@@ -16,6 +16,7 @@ import {
   GlassButton,
   GlassCard,
   GlassPanel,
+  LiquidSculpture,
 } from '../components/glass';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { useAuth } from '../context/AuthContext';
@@ -99,26 +100,53 @@ export function DashboardPlaceholder() {
 
       {/* Main Authenticated Shell */}
       <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-6 py-10 sm:py-12">
-        <AnimatedSection>
-          <GlassPanel padding="p-7 sm:p-9">
+        <AnimatedSection className="relative">
+          {/* Subtle liquid sculpture floating behind the workspace hero panel */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-28 -right-24 z-0 h-[420px] w-[420px] opacity-75"
+          >
+            <LiquidSculpture />
+          </div>
+
+          <GlassPanel tilt padding="p-7 sm:p-9" className="relative z-10">
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-800 dark:text-emerald-200">
-                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Session Verified</span>
+              <div className="flex items-start gap-4">
+                {user?.avatarUrl ? (
+                  <img
+                    src={user.avatarUrl}
+                    alt={user.name || 'User avatar'}
+                    referrerPolicy="no-referrer"
+                    className="h-14 w-14 shrink-0 rounded-2xl border border-white/60 object-cover shadow-md"
+                  />
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8458F6] to-[#EC4899] text-xl font-bold text-white shadow-md"
+                  >
+                    {(user?.name || user?.email || 'A').charAt(0).toUpperCase()}
+                  </div>
+                )}
+
+                <div>
+                  <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-800 dark:text-emerald-200">
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Authenticated · Session Verified</span>
+                  </div>
+                  <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-slate-900 dark:text-white">
+                    Welcome, {user?.name || 'Account Manager'}
+                  </h1>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                    {user?.email}
+                    {user?.role ? ` · ${user.role}` : ''}
+                    {user?.authProvider ? ` · Sign-in: ${user.authProvider}` : ''}
+                  </p>
                 </div>
-                <h1 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-slate-900 dark:text-white">
-                  Welcome, {user?.name || 'Account Manager'}
-                </h1>
-                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
-                  {user?.email}
-                  {user?.role ? ` · ${user.role}` : ''}
-                </p>
               </div>
 
               <div className="rounded-2xl border border-white/60 bg-white/45 px-5 py-3.5 text-xs text-slate-600 backdrop-blur-md dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
-                <p className="font-medium text-slate-800 dark:text-slate-100">Workspace Status</p>
-                <p className="mt-0.5">Authentication active · Modules pending API</p>
+                <p className="font-medium text-slate-800 dark:text-slate-100">Auth Test Dashboard</p>
+                <p className="mt-0.5">HttpOnly session active · Business modules pending</p>
               </div>
             </div>
           </GlassPanel>
@@ -133,7 +161,7 @@ export function DashboardPlaceholder() {
             {WORKSPACE_MODULES.map(({ icon: Icon, title, description, span, status }) => (
               <GlassCard key={title} interactive padding="p-6" className={span}>
                 <div className="flex items-start justify-between gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/75 bg-white/55 text-blue-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:border-white/15 dark:bg-white/[0.08] dark:text-cyan-300">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/75 bg-white/55 text-purple-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:border-white/15 dark:bg-white/[0.08] dark:text-pink-300">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="rounded-full border border-slate-900/10 bg-white/50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:border-white/12 dark:bg-white/[0.06] dark:text-slate-300">

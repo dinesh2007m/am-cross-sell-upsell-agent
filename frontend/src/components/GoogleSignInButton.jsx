@@ -112,7 +112,7 @@ export function GoogleSignInButton({ disabled = false, onCredential, onError }) 
             <RefreshCw className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Retry Google Sign-In</span>
           </button>
-          <p className="text-center text-[11.5px] leading-snug text-slate-500 dark:text-slate-400">
+          <p className="text-center text-[11.5px] leading-snug text-white/85">
             {loadErrorMessage || 'Could not reach accounts.google.com.'} Check your connection or
             browser blocker and retry.
           </p>

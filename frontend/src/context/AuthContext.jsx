@@ -114,6 +114,28 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+  const registerWithEmail = useCallback(async ({ name, email, password }) => {
+    setError(null);
+    setNotice(null);
+    setStatus(AUTH_STATUS.AUTHENTICATING);
+
+    try {
+      const verifiedUser = await authService.registerWithEmail({ name, email, password });
+      setUser(verifiedUser);
+      setStatus(AUTH_STATUS.AUTHENTICATED);
+      setNotice({ type: 'success', message: 'Account created successfully. Redirecting to your workspace…' });
+      return { ok: true, user: verifiedUser };
+    } catch (err) {
+      setUser(null);
+      setStatus(AUTH_STATUS.UNAUTHENTICATED);
+      setError({
+        code: err.code || AUTH_ERROR_CODES.UNKNOWN,
+        message: err.message || 'Unable to create your account. Please try again.',
+      });
+      return { ok: false, error: err };
+    }
+  }, []);
+
   const logout = useCallback(async () => {
     setError(null);
     let backendWarning = null;
@@ -158,6 +180,7 @@ export function AuthProvider({ children }) {
       isAuthenticated: status === AUTH_STATUS.AUTHENTICATED && Boolean(user),
       signInWithGoogle,
       signInWithEmail,
+      registerWithEmail,
       logout,
       checkSession,
       clearFeedback,
@@ -171,6 +194,7 @@ export function AuthProvider({ children }) {
       notice,
       signInWithGoogle,
       signInWithEmail,
+      registerWithEmail,
       logout,
       checkSession,
       clearFeedback,
